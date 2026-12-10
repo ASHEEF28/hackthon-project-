@@ -1,6 +1,7 @@
 import json
 import os
 import secrets
+import tempfile
 from functools import lru_cache
 from pathlib import Path
 
@@ -37,6 +38,15 @@ class Settings(BaseSettings):
     _persisted_qr_secret: str = ""
     _active_gemini_model: str = ""
 
+    def model_post_init(self, __context: object) -> None:
+        """Use writable temp paths on Vercel serverless where the app directory is read-only."""
+        if os.environ.get("VERCEL"):
+            tmp_root = Path(tempfile.gettempdir())
+            if self.STORAGE_DIR == "uploads":
+                object.__setattr__(self, "STORAGE_DIR", str(tmp_root / "khojai_uploads"))
+            if self.SQLITE_DB_PATH == "khojai_demo.db":
+                object.__setattr__(self, "SQLITE_DB_PATH", str(tmp_root / "khojai_demo.db"))
+
     @property
     def is_supabase_configured(self) -> bool:
         return bool(self.SUPABASE_URL.strip() and self.SUPABASE_SERVICE_ROLE_KEY.strip())
@@ -62,7 +72,11 @@ class Settings(BaseSettings):
         """Load persisted dev-only secrets across local server restarts (never used in pytest or prod)."""
         if os.environ.get("PYTEST_CURRENT_TEST"):
             return secrets.token_hex(32)
-        secrets_file = Path(".dev_secrets.json")
+        secrets_file = (
+            Path(tempfile.gettempdir()) / ".dev_secrets.json"
+            if os.environ.get("VERCEL")
+            else Path(".dev_secrets.json")
+        )
         data: dict = {}
         if secrets_file.exists():
             try:
@@ -73,7 +87,10 @@ class Settings(BaseSettings):
             return str(data[key])
         generated = secrets.token_hex(32)
         data[key] = generated
-        secrets_file.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        try:
+            secrets_file.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        except OSError:
+            pass
         return generated
 
     @property
@@ -110,6 +127,8 @@ class Settings(BaseSettings):
             self._write_env_var("GEMINI_API_KEY", cleaned)
 
     def _write_env_var(self, key: str, value: str) -> None:
+        if os.environ.get("VERCEL"):
+            return
         env_path = Path(".env")
         lines: list[str] = []
         if env_path.exists():
@@ -124,7 +143,10 @@ class Settings(BaseSettings):
                 new_lines.append(line)
         if not updated:
             new_lines.append(f"{key}={value}")
-        env_path.write_text("\n".join(new_lines) + "\n", encoding="utf-8")
+        try:
+            env_path.write_text("\n".join(new_lines) + "\n", encoding="utf-8")
+        except OSError:
+            pass
 
 
 @lru_cache

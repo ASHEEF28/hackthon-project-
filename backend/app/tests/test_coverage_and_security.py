@@ -162,3 +162,11 @@ def test_settings_accepts_lowercase_hex_jwt_and_qr_secrets():
     assert cfg.effective_jwt_secret == jwt_hex
     assert cfg.effective_qr_secret == qr_hex
 
+
+def test_settings_uses_temp_paths_on_vercel(monkeypatch):
+    monkeypatch.setenv("VERCEL", "1")
+    cfg = Settings()
+    assert cfg.STORAGE_DIR != "uploads"
+    assert cfg.SQLITE_DB_PATH != "khojai_demo.db"
+
+

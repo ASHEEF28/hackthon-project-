@@ -1,3 +1,4 @@
+import os
 from typing import Any, Dict, List
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -87,7 +88,7 @@ def configure_gemini_key(
         "model": verification.get("model"),
         "latency_ms": verification.get("latency_ms"),
         "masked_key": settings.masked_gemini_key,
-        "persisted_to_env": payload.persist_to_env,
+        "persisted_to_env": payload.persist_to_env and not bool(os.environ.get("VERCEL")),
         "configured_by": admin.email,
     }
 
