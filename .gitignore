@@ -1,0 +1,26 @@
+# Environment & dev secret files
+.env
+.env.local
+.env.*.local
+.dev_secrets.json
+
+# Python & SQLite demo store
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+.venv/
+*.db
+*.sqlite*
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/.next-e2e/
+frontend/out/
+frontend/coverage/
+*.tsbuildinfo
+

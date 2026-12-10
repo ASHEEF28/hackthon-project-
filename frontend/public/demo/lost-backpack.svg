@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-label="Navy Wildcraft backpack with red keychain and CSE 2026 sticker">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <linearGradient id="pack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="240" rx="20" fill="url(#bg)"/>
+  <ellipse cx="180" cy="208" rx="76" ry="12" fill="#93C5FD" opacity="0.5"/>
+  <path d="M150 52 C150 32 210 32 210 52" fill="none" stroke="#1E40AF" stroke-width="10" stroke-linecap="round"/>
+  <rect x="115" y="52" width="130" height="145" rx="28" fill="url(#pack)"/>
+  <rect x="132" y="114" width="96" height="62" rx="14" fill="#1E40AF" stroke="#60A5FA" stroke-width="2"/>
+  <line x1="138" y1="126" x2="222" y2="126" stroke="#93C5FD" stroke-width="3" stroke-dasharray="6 4"/>
+  <rect x="148" y="76" width="64" height="24" rx="6" fill="#FFFFFF"/>
+  <text x="180" y="92" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="#0F172A">CSE 2026</text>
+  <circle cx="238" cy="140" r="14" fill="#DC2626"/>
+  <rect x="234" y="120" width="8" height="10" rx="2" fill="#FBBF24"/>
+  <text x="180" y="152" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#E0F2FE">WILDCRAFT</text>
+</svg>
